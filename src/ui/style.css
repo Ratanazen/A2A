@@ -804,3 +804,97 @@ scrollbar slider:hover {
 .neo-toast-close:hover {
     color: #f1f5f9;
 }
+
+/* ---- GPUI-Kit-inspired Command Palette (Ctrl+K) ---- */
+.neo-cmd-trigger {
+    background-color: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-radius: 9px;
+    padding: 3px 9px;
+}
+
+.neo-cmd-trigger:hover {
+    background-color: rgba(22, 34, 62, 0.96);
+    border-color: rgba(56, 189, 248, 0.68);
+}
+
+.neo-kbd {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background-color: rgba(30, 41, 59, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #94a3b8;
+    font-family: monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.neo-cmd-shell {
+    background-color: #0b1222;
+}
+
+.neo-cmd-entry {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    font-size: 14px;
+    color: #f8fafc;
+}
+
+.neo-cmd-entry:focus {
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+.neo-cmd-list {
+    background-color: transparent;
+    padding: 4px 6px;
+}
+
+.neo-cmd-group {
+    color: #38bdf8;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.neo-cmd-row {
+    border-radius: 9px;
+    margin: 1px 2px;
+    transition: background-color 110ms ease;
+}
+
+.neo-cmd-row:hover {
+    background-color: rgba(30, 41, 59, 0.55);
+}
+
+.neo-cmd-row:selected {
+    background: linear-gradient(90deg, rgba(34, 211, 238, 0.20), rgba(59, 130, 246, 0.24));
+    border: 1px solid rgba(56, 189, 248, 0.48);
+}
+
+.neo-cmd-icon {
+    min-width: 28px;
+    min-height: 28px;
+    padding: 6px;
+    border-radius: 8px;
+    background-color: rgba(30, 41, 59, 0.85);
+    color: #38bdf8;
+}
+
+.neo-cmd-title {
+    color: #f1f5f9;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.neo-cmd-sub {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.neo-cmd-footer {
+    background-color: rgba(15, 23, 42, 0.88);
+}

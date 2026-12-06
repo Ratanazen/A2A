@@ -2,6 +2,7 @@
 
 pub mod agent_cards;
 pub mod agent_task_dialogs;
+pub mod command_palette;
 pub mod composer;
 pub mod crud_info_dialogs;
 pub mod game_dialogs;

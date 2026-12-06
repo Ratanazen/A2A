@@ -30,14 +30,15 @@ Cross-platform **Rust + GTK4 + Libadwaita** desktop orchestrator for **Linux, ma
 | --- | --- |
 | ![Live Logs](docs/images/logs.png) | ![System Monitor](docs/images/system-monitor.png) |
 
-### Settings, Auto Permission & Multi-Account Isolation Policy
-![Settings Page](docs/images/settings.png)
+| Command Palette (`Ctrl+K`) | Settings & Safety Policy |
+| --- | --- |
+| ![Command Palette](docs/images/command-palette.png) | ![Settings Page](docs/images/settings.png) |
 
 ---
 
 ## Architecture Overview
 
-- **UI Stack**: Native Rust `gtk4` (`0.11`) + `libadwaita` (`0.9`) single-window workspace (`src/ui/`) with Cairo 2D pixel-art isometric studio rendering, smooth camera zone presets, resizable inspector drawer, inline Task Composer (`Ctrl+Enter`), collapsible prompt viewers, and bounded log/shared-data views.
+- **UI Stack**: Native Rust `gtk4` (`0.11`) + `libadwaita` (`0.9`) single-window workspace (`src/ui/`) with Cairo 2D pixel-art isometric studio rendering, smooth camera zone presets, resizable inspector drawer, inline Task Composer (`Ctrl+Enter`), keyboard-first Command Palette (`Ctrl+K`), floating Toast notifications (`ToastHost`), collapsible prompt viewers, and bounded log/shared-data views.
 - **Cross-Platform Runtime**: `src/platform.rs` handles `PATH`/`PATHEXT` binary lookup (Homebrew `/opt/homebrew/bin`, Windows `.cmd`/`.bat` resolution), process-tree supervision (`SIGSTOP`/`SIGCONT`/`SIGTERM`/`SIGKILL` on Unix; `taskkill` on Windows), OS credential stores (`secret-tool`, macOS Keychain, Windows DPAPI), and interactive terminal login helpers.
 - **Async Orchestration**: Multi-threaded `tokio` runtime bridged to GTK main loop via `async-channel`, managing an 8-stage workflow (`Plan -> Assign -> Implement -> Test -> Review -> Fix -> Retest -> Report`) with structured A2A handoff packets and human approval gates.
 - **Multi-Provider CLI Support**: Official flag mapping and NDJSON/JSON event stream parsing (`src/cli_adapter.rs`, `src/agent_runner.rs`) for `agy`, `codex`, `opencode`, `gemini`, `claude`, and custom binaries, including structured JSON `429` / quota error detection.

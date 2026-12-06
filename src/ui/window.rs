@@ -440,8 +440,55 @@ pub fn build_main_window(
         on_open_info.clone(),
         on_search_logs,
     );
-    search_entry.set_width_request(250);
+    search_entry.set_width_request(230);
     header.pack_start(&search_entry);
+
+    let cmd_palette_btn = crate::ui::command_palette::build_command_palette_trigger();
+    header.pack_start(&cmd_palette_btn);
+    {
+        let cmd_open_guard = Rc::new(std::cell::Cell::new(false));
+        let cmd_cbs = crate::ui::command_palette::CommandPaletteCallbacks {
+            on_navigate: on_navigate.clone(),
+            on_open_composer: on_open_composer.clone(),
+            on_open_add_task: on_open_add_task.clone(),
+            on_open_add_agent: on_open_add_agent.clone(),
+            on_open_add_project: on_open_add_project.clone(),
+            on_open_work_invite: on_open_work_invite.clone(),
+            on_open_login: on_open_login.clone(),
+            on_open_info: on_open_info.clone(),
+            on_open_agent_logs: on_open_agent_logs.clone(),
+            on_toast: on_toast.clone(),
+        };
+        let open_palette: Rc<dyn Fn()> = {
+            let w_cp = window.clone();
+            let rt_cp = runtime.clone();
+            let cbs_cp = cmd_cbs;
+            let guard_cp = cmd_open_guard;
+            Rc::new(move || {
+                crate::ui::command_palette::open_command_palette(
+                    &w_cp,
+                    rt_cp.clone(),
+                    cbs_cp.clone(),
+                    guard_cp.clone(),
+                );
+            })
+        };
+        let op_btn = open_palette.clone();
+        cmd_palette_btn.connect_clicked(move |_| op_btn());
+
+        let win_key = gtk4::EventControllerKey::new();
+        win_key.set_propagation_phase(gtk4::PropagationPhase::Capture);
+        win_key.connect_key_pressed(move |_, key, _, mods| {
+            let ctrl = mods.contains(gtk4::gdk::ModifierType::CONTROL_MASK)
+                || mods.contains(gtk4::gdk::ModifierType::META_MASK);
+            if ctrl && matches!(key, gtk4::gdk::Key::k | gtk4::gdk::Key::K) {
+                open_palette();
+                return gtk4::glib::Propagation::Stop;
+            }
+            gtk4::glib::Propagation::Proceed
+        });
+        window.add_controller(win_key);
+    }
     {
         let nav = on_navigate.clone();
         settings_hdr_btn.connect_clicked(move |_| nav("settings"));
