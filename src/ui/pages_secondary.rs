@@ -1077,7 +1077,12 @@ impl ProjectPage {
                     .build();
                 info.add_css_class("neo-mono");
 
-                let chk_btn = gtk4::Button::with_label("Check Conflicts");
+                let chk_btn = make_icon_btn(
+                    "view-refresh-symbolic",
+                    Some("Check Conflicts"),
+                    "Check git merge conflicts against main workspace",
+                    true,
+                );
                 let gm = self.runtime.git.clone();
                 let p_c = proj.clone();
                 let w_c = wt.path.clone();
@@ -1497,7 +1502,12 @@ impl LogsPage {
         body.append(&sc);
         let actions = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
         actions.set_halign(gtk4::Align::End);
-        let copy_btn = gtk4::Button::with_label("Copy");
+        let copy_btn = make_icon_btn(
+            "edit-copy-symbolic",
+            Some("Copy"),
+            "Copy expanded logs to clipboard",
+            false,
+        );
         let text_c = text.clone();
         let toast_c = self.on_toast.clone();
         copy_btn.connect_clicked(move |_| {
@@ -1507,7 +1517,12 @@ impl LogsPage {
                 toast_c("Clipboard is unavailable.");
             }
         });
-        let close_btn = gtk4::Button::with_label("Close");
+        let close_btn = make_icon_btn(
+            "window-close-symbolic",
+            Some("Close"),
+            "Close expanded logs modal",
+            false,
+        );
         close_btn.add_css_class("suggested-action");
         let win_c = win.clone();
         close_btn.connect_clicked(move |_| win_c.close());
@@ -2354,12 +2369,12 @@ impl AdminPage {
             .valign(gtk4::Align::Center)
             .build();
         let h_lbl = gtk4::Label::builder()
-            .label("Admin Control & AI-to-AI (A2A) Exchange Hub")
+            .label("Admin & A2A Exchange")
             .xalign(0.0)
             .build();
         h_lbl.add_css_class("neo-page-header");
         let h_sub = gtk4::Label::builder()
-            .label("Inspect all Account Logins (A, B, C, D, Codex, OpenCode...) and share live information packets across AI A -> AI B -> AI C -> AI D.")
+            .label("Account bindings, token-safe state, and live A2A handoffs across active agents.")
             .xalign(0.0)
             .wrap(true)
             .build();
@@ -2535,13 +2550,16 @@ impl AdminPage {
         );
         send_btn.add_css_class("suggested-action");
 
+        let opts_row = gtk4::Box::new(gtk4::Orientation::Horizontal, 14);
+        opts_row.append(&snap_chk);
+        opts_row.append(&exec_chk);
+
         form_row.append(&from_dd);
         form_row.append(&to_dd);
-        form_row.append(&snap_chk);
-        form_row.append(&exec_chk);
         form_row.append(&msg_entry);
         form_row.append(&send_btn);
         share_card.append(&form_row);
+        share_card.append(&opts_row);
         body.append(&share_card);
 
         {

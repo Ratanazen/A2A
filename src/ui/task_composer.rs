@@ -69,7 +69,7 @@ impl TaskComposer {
         header.append(&collapse_btn);
         root.append(&header);
 
-        let body = gtk4::Box::new(gtk4::Orientation::Vertical, 5);
+        let body = gtk4::Box::new(gtk4::Orientation::Vertical, 4);
         let revealer = gtk4::Revealer::builder()
             .reveal_child(true)
             .transition_type(gtk4::RevealerTransitionType::SlideDown)
@@ -90,19 +90,19 @@ impl TaskComposer {
             );
         });
 
-        // Prompt editor with overlay placeholder
+        // Prompt editor with overlay placeholder + inline action buttons
         let prompt_tv = gtk4::TextView::builder()
             .wrap_mode(gtk4::WrapMode::WordChar)
-            .top_margin(5)
-            .bottom_margin(5)
+            .top_margin(4)
+            .bottom_margin(4)
             .left_margin(8)
             .right_margin(8)
             .accepts_tab(false)
             .build();
         prompt_tv.add_css_class("neo-code-editor");
         let prompt_scroll = gtk4::ScrolledWindow::builder()
-            .min_content_height(38)
-            .max_content_height(92)
+            .min_content_height(34)
+            .max_content_height(82)
             .hscrollbar_policy(gtk4::PolicyType::Never)
             .build();
         prompt_scroll.set_child(Some(&prompt_tv));
@@ -110,16 +110,21 @@ impl TaskComposer {
             .label("Describe a task for your AI agents...")
             .xalign(0.0)
             .yalign(0.0)
-            .margin_top(10)
+            .margin_top(8)
             .margin_start(12)
             .build();
         placeholder.add_css_class("neo-composer-placeholder");
         placeholder.set_can_focus(false);
         placeholder.set_can_target(false);
         let prompt_overlay = gtk4::Overlay::new();
+        prompt_overlay.set_hexpand(true);
         prompt_overlay.set_child(Some(&prompt_scroll));
         prompt_overlay.add_overlay(&placeholder);
-        body.append(&prompt_overlay);
+
+        let compose_row = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
+        compose_row.set_valign(gtk4::Align::Center);
+        compose_row.append(&prompt_overlay);
+        body.append(&compose_row);
 
         let update_placeholder = {
             let placeholder = placeholder.clone();
@@ -195,8 +200,9 @@ impl TaskComposer {
             });
         }
 
-        // Actions and status
-        let actions = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
+        // Actions and validation banner
+        let actions = gtk4::Box::new(gtk4::Orientation::Horizontal, 6);
+        actions.set_valign(gtk4::Align::Center);
         let status_box = gtk4::Box::new(gtk4::Orientation::Horizontal, 6);
         status_box.add_css_class("neo-banner-info");
         status_box.set_hexpand(true);
@@ -227,11 +233,11 @@ impl TaskComposer {
             "Clear prompt text",
             false,
         );
-        actions.append(&status_box);
         actions.append(&run_btn);
         actions.append(&queue_btn);
         actions.append(&clear_btn);
-        body.append(&actions);
+        compose_row.append(&actions);
+        body.append(&status_box);
 
         let project_labels: Rc<RefCell<Vec<String>>> =
             Rc::new(RefCell::new(vec!["Active workspace".into()]));

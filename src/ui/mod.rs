@@ -17,6 +17,7 @@ pub mod project_invite_dialogs;
 pub mod prompt_viewer;
 pub mod shared_data_page;
 pub mod task_composer;
+pub mod toast;
 pub mod topbar;
 pub mod widgets;
 pub mod window;

@@ -475,7 +475,7 @@ button.neo-pill-switch:checked .neo-switch-knob {
     background: linear-gradient(135deg, rgba(17, 28, 48, 0.96), rgba(13, 19, 31, 0.98));
     border: 1px solid rgba(72, 140, 255, 0.30);
     border-radius: 12px;
-    padding: 6px 10px;
+    padding: 5px 10px;
 }
 
 .neo-code-editor {
@@ -610,4 +610,197 @@ button.neo-pill-switch:checked .neo-switch-knob {
 .neo-kv-val {
     color: #e6eefc;
     font-size: 12px;
+}
+
+/* ---- Enhanced Controls, Scrollbars, Animations & Reduced Motion ---- */
+
+window.neo-reduced-motion * {
+    transition-duration: 0ms;
+    animation-duration: 0ms;
+}
+
+.neo-window button {
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.neo-window button:focus-visible,
+.neo-window entry:focus-visible,
+.neo-window dropdown > button:focus-visible,
+.neo-window checkbutton:focus-visible {
+    outline: 2px solid rgba(56, 189, 248, 0.72);
+    outline-offset: 1px;
+}
+
+.neo-window entry,
+.neo-window spinbutton {
+    background-color: rgba(12, 18, 32, 0.92);
+    border: 1px solid rgba(110, 145, 205, 0.24);
+    border-radius: 9px;
+    color: #e6eefc;
+    min-height: 30px;
+}
+
+.neo-window entry:focus-within,
+.neo-window spinbutton:focus-within {
+    border-color: rgba(56, 189, 248, 0.72);
+}
+
+.neo-window dropdown > button {
+    background-color: rgba(18, 26, 44, 0.92);
+    border: 1px solid rgba(110, 145, 205, 0.24);
+    border-radius: 9px;
+    min-height: 30px;
+}
+
+.neo-window dropdown > button:hover {
+    border-color: rgba(56, 189, 248, 0.56);
+    background-color: rgba(26, 38, 64, 0.96);
+}
+
+.neo-window popover > contents {
+    background-color: #101726;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 12px;
+}
+
+.neo-card,
+.neo-card-subtle,
+.neo-agent-card,
+.neo-shared-file {
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.neo-agent-card:hover,
+.neo-shared-file:hover {
+    border-color: rgba(56, 189, 248, 0.44);
+}
+
+.neo-zone-pill {
+    min-height: 22px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 7px;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.neo-zone-pill:hover {
+    background-color: rgba(56, 189, 248, 0.16);
+    color: #e0f2fe;
+}
+
+.neo-zone-pill-active {
+    background: linear-gradient(90deg, rgba(34, 211, 238, 0.28), rgba(59, 130, 246, 0.34));
+    border: 1px solid rgba(56, 189, 248, 0.72);
+    color: #ffffff;
+}
+
+scrollbar slider {
+    min-width: 6px;
+    min-height: 6px;
+    border-radius: 999px;
+    background-color: rgba(148, 163, 184, 0.28);
+}
+
+scrollbar slider:hover {
+    background-color: rgba(56, 189, 248, 0.55);
+}
+
+/* ---- Rust/UI-inspired Floating Toast Notifications ---- */
+.neo-toast-card {
+    min-width: 280px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: rgba(11, 18, 34, 0.96);
+    border: 1px solid rgba(110, 145, 205, 0.34);
+    border-left: 3px solid #38bdf8;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.65);
+    transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.neo-toast-card:hover {
+    background-color: rgba(15, 23, 42, 0.99);
+}
+
+.neo-toast-badge {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.neo-toast-success {
+    border-left-color: #22c55e;
+}
+
+.neo-toast-success .neo-toast-badge {
+    background-color: rgba(34, 197, 94, 0.16);
+    color: #4ade80;
+}
+
+.neo-toast-error {
+    border-left-color: #fb7185;
+}
+
+.neo-toast-error .neo-toast-badge {
+    background-color: rgba(244, 63, 94, 0.18);
+    color: #fda4af;
+}
+
+.neo-toast-warning {
+    border-left-color: #f59e0b;
+}
+
+.neo-toast-warning .neo-toast-badge {
+    background-color: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+}
+
+.neo-toast-info {
+    border-left-color: #38bdf8;
+}
+
+.neo-toast-info .neo-toast-badge {
+    background-color: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+}
+
+.neo-toast-loading {
+    border-left-color: #818cf8;
+}
+
+.neo-toast-loading .neo-toast-badge {
+    background-color: rgba(129, 140, 248, 0.18);
+    color: #a5b4fc;
+}
+
+.neo-toast-default {
+    border-left-color: #94a3b8;
+}
+
+.neo-toast-default .neo-toast-badge {
+    background-color: rgba(148, 163, 184, 0.14);
+    color: #cbd5e1;
+}
+
+.neo-toast-title {
+    color: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.neo-toast-desc {
+    color: #94a3b8;
+    font-size: 11.5px;
+}
+
+.neo-toast-close {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 2px;
+    color: #64748b;
+}
+
+.neo-toast-close:hover {
+    color: #f1f5f9;
 }

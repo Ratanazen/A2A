@@ -202,7 +202,12 @@ pub fn rebuild_cards(
         menu.set_margin_bottom(6);
         menu.set_margin_start(6);
         menu.set_margin_end(6);
-        let logs_btn = gtk4::Button::with_label("View Logs");
+        let logs_btn = make_icon_btn(
+            "utilities-terminal-symbolic",
+            Some("View Logs"),
+            "Open live logs for this agent",
+            false,
+        );
         logs_btn.add_css_class("flat");
         let cb = actions.on_logs.clone();
         let aid = profile.agent_id.clone();
@@ -211,7 +216,12 @@ pub fn rebuild_cards(
             pop.popdown();
             cb(&aid);
         });
-        let edit_btn = gtk4::Button::with_label("Edit Agent");
+        let edit_btn = make_icon_btn(
+            "document-edit-symbolic",
+            Some("Edit Agent"),
+            "Edit agent name, role, CLI, and model",
+            false,
+        );
         edit_btn.add_css_class("flat");
         let cb = actions.on_edit.clone();
         let aid = profile.agent_id.clone();
@@ -220,7 +230,12 @@ pub fn rebuild_cards(
             pop.popdown();
             cb(&aid);
         });
-        let assign_btn = gtk4::Button::with_label("Assign Task");
+        let assign_btn = make_icon_btn(
+            "list-add-symbolic",
+            Some("Assign Task"),
+            "Assign a new task to this agent",
+            false,
+        );
         assign_btn.add_css_class("flat");
         let cb = actions.on_assign.clone();
         let aid = profile.agent_id.clone();
@@ -229,11 +244,20 @@ pub fn rebuild_cards(
             pop.popdown();
             cb(&aid);
         });
-        let toggle_btn = gtk4::Button::with_label(if profile.enabled {
-            "Disable Agent"
-        } else {
-            "Enable Agent"
-        });
+        let toggle_btn = make_icon_btn(
+            if profile.enabled {
+                "process-stop-symbolic"
+            } else {
+                "object-select-symbolic"
+            },
+            Some(if profile.enabled {
+                "Disable Agent"
+            } else {
+                "Enable Agent"
+            }),
+            "Toggle agent enabled status",
+            false,
+        );
         toggle_btn.add_css_class("flat");
         {
             let rt_t = runtime.clone();

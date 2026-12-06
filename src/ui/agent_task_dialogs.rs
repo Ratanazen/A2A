@@ -7,6 +7,7 @@ use crate::models::{
     TaskStatus, new_id, now_ts,
 };
 use crate::runtime::AppRuntime;
+use crate::ui::widgets::make_icon_btn;
 use gtk4::prelude::*;
 use libadwaita::prelude::AdwWindowExt;
 use std::rc::Rc;
@@ -264,8 +265,13 @@ pub fn open_add_agent_dialog(
         .spacing(10)
         .halign(gtk4::Align::End)
         .build();
-    let cancel_btn = gtk4::Button::with_label("Cancel");
-    let create_btn = gtk4::Button::with_label("Create Agent");
+    let cancel_btn = make_icon_btn("window-close-symbolic", Some("Cancel"), "Cancel", false);
+    let create_btn = make_icon_btn(
+        "list-add-symbolic",
+        Some("Create Agent"),
+        "Create custom AI agent profile",
+        false,
+    );
     create_btn.add_css_class("suggested-action");
     footer.append(&cancel_btn);
     footer.append(&create_btn);
@@ -557,8 +563,13 @@ pub fn open_add_task_dialog(
         .spacing(10)
         .halign(gtk4::Align::End)
         .build();
-    let cancel_btn = gtk4::Button::with_label("Cancel");
-    let add_btn = gtk4::Button::with_label("Add Task to Queue");
+    let cancel_btn = make_icon_btn("window-close-symbolic", Some("Cancel"), "Cancel", false);
+    let add_btn = make_icon_btn(
+        "list-add-symbolic",
+        Some("Add Task to Queue"),
+        "Queue task for selected agent(s)",
+        false,
+    );
     add_btn.add_css_class("suggested-action");
     footer.append(&cancel_btn);
     footer.append(&add_btn);

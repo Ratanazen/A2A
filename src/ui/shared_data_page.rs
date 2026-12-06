@@ -7,7 +7,7 @@ use crate::shared_data::{
     SharedDataSnapshot, SharedFile, format_bytes, open_shared_root, read_shared_file_detail,
     scan_shared_data,
 };
-use crate::ui::widgets::{clear_box, make_icon_btn, make_pill};
+use crate::ui::widgets::{clear_box, make_icon_btn, make_pill, make_toggle_icon_btn, set_icon_btn};
 use gtk4::prelude::*;
 use libadwaita::prelude::AdwWindowExt;
 use std::rc::Rc;
@@ -129,6 +129,17 @@ fn build_file_row(
     let row = gtk4::Box::new(gtk4::Orientation::Vertical, 4);
     row.add_css_class("neo-shared-file");
     let top = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
+    let icon_name = if file.relative_path.ends_with(".md")
+        || file.relative_path.ends_with(".txt")
+        || file.relative_path.ends_with(".log")
+    {
+        "folder-documents-symbolic"
+    } else {
+        "text-x-generic-symbolic"
+    };
+    let file_icon = gtk4::Image::from_icon_name(icon_name);
+    file_icon.set_pixel_size(15);
+    file_icon.add_css_class("neo-muted");
     let name = gtk4::Label::builder()
         .label(&file.relative_path)
         .xalign(0.0)
@@ -142,12 +153,18 @@ fn build_file_row(
         file.status
     )));
     meta.add_css_class("neo-mono");
-    let show_btn = gtk4::ToggleButton::with_label("Show Details");
-    show_btn.add_css_class("neo-btn-mini");
-    show_btn.set_tooltip_text(Some("Expand a redacted preview of this file in place"));
-    let open_btn = gtk4::Button::with_label("Full View");
-    open_btn.add_css_class("neo-btn-mini");
-    open_btn.set_tooltip_text(Some("Open the redacted file in a dedicated viewer"));
+    let show_btn = make_toggle_icon_btn(
+        "pan-down-symbolic",
+        Some("Show Details"),
+        "Expand a redacted preview of this file in place",
+        true,
+    );
+    let open_btn = make_icon_btn(
+        "view-fullscreen-symbolic",
+        Some("Full View"),
+        "Open the redacted file in a dedicated viewer",
+        true,
+    );
     let root_c = root.clone();
     let file_c = file.clone();
     let toast_c = on_toast.clone();
@@ -156,6 +173,7 @@ fn build_file_row(
             open_file_detail_dialog(&win, root_c.clone(), file_c.clone(), toast_c.clone());
         }
     });
+    top.append(&file_icon);
     top.append(&name);
     top.append(&meta);
     top.append(&show_btn);
@@ -205,7 +223,12 @@ fn build_file_row(
             loaded.set(true);
         }
         revealer.set_reveal_child(show);
-        btn.set_label(if show { "Hide Details" } else { "Show Details" });
+        set_icon_btn(
+            btn.upcast_ref(),
+            if show { "pan-up-symbolic" } else { "pan-down-symbolic" },
+            Some(if show { "Hide Details" } else { "Show Details" }),
+            "Toggle redacted file preview",
+        );
     });
     row
 }
@@ -277,7 +300,12 @@ fn open_file_detail_dialog(
     }
     let actions = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
     actions.set_halign(gtk4::Align::End);
-    let copy_btn = gtk4::Button::with_label("Copy");
+    let copy_btn = make_icon_btn(
+        "edit-copy-symbolic",
+        Some("Copy"),
+        "Copy redacted shared data content",
+        false,
+    );
     let root_c = root.clone();
     let file_c = file.clone();
     let toast_c = on_toast.clone();
@@ -293,7 +321,12 @@ fn open_file_detail_dialog(
         }
         let _ = btn;
     });
-    let close = gtk4::Button::with_label("Close");
+    let close = make_icon_btn(
+        "window-close-symbolic",
+        Some("Close"),
+        "Close shared file viewer",
+        false,
+    );
     close.add_css_class("suggested-action");
     let win_c = win.clone();
     close.connect_clicked(move |_| win_c.close());

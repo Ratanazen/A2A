@@ -8,7 +8,7 @@ use crate::auth::{strip_terminal_ansi, which_binary};
 use crate::models::{AiProvider, AuthMode, AuthProfile, AuthVerificationStatus};
 use crate::redaction::redact_text;
 use crate::runtime::AppRuntime;
-use crate::ui::widgets::{auth_pill_class, make_pill};
+use crate::ui::widgets::{auth_pill_class, make_icon_btn, make_pill, set_icon_btn};
 use gtk4::prelude::*;
 use libadwaita::prelude::AdwWindowExt;
 use regex::Regex;
@@ -317,13 +317,33 @@ pub fn open_login_account_dialog_with_option(
         .margin_start(18)
         .margin_end(18)
         .build();
-    let verify_all_btn = gtk4::Button::with_label("Verify All Accounts");
-    let del_acct_btn = gtk4::Button::with_label("Delete Account");
+    let verify_all_btn = make_icon_btn(
+        "view-refresh-symbolic",
+        Some("Verify All Accounts"),
+        "Check authentication status across all configured account slots",
+        false,
+    );
+    let del_acct_btn = make_icon_btn(
+        "edit-delete-symbolic",
+        Some("Delete Account"),
+        "Delete selected custom account slot",
+        false,
+    );
     del_acct_btn.add_css_class("destructive-action");
     del_acct_btn.set_visible(false);
-    let save_acct_btn = gtk4::Button::with_label("Save Account");
-    let close_btn = gtk4::Button::with_label("Done");
-    let verify_bind_btn = gtk4::Button::with_label("Verify & Bind to Agent");
+    let save_acct_btn = make_icon_btn(
+        "document-save-symbolic",
+        Some("Save Account"),
+        "Save account slot configuration",
+        false,
+    );
+    let close_btn = make_icon_btn("window-close-symbolic", Some("Done"), "Close login dialog", false);
+    let verify_bind_btn = make_icon_btn(
+        "object-select-symbolic",
+        Some("Verify & Bind to Agent"),
+        "Verify credentials and bind account to target agent",
+        false,
+    );
     verify_bind_btn.add_css_class("suggested-action");
     footer.append(&del_acct_btn);
     footer.append(&verify_all_btn);
@@ -355,32 +375,48 @@ pub fn open_login_account_dialog_with_option(
 
     let opt_row = gtk4::Box::new(gtk4::Orientation::Horizontal, 6);
     opt_row.set_homogeneous(true);
-    let opt_gemini_btn = gtk4::Button::with_label(if agy_inst {
-        "✦ Gemini (OAuth ✓)"
-    } else {
-        "✦ Gemini (agy)"
-    });
-    opt_gemini_btn.set_tooltip_text(Some("Google OAuth via `agy acp --login` (Account A / Keyring)"));
-    let opt_adc_btn = gtk4::Button::with_label(if gcloud_inst {
-        "✉ Gemini ADC (gcloud ✓)"
-    } else {
-        "✉ Gemini ADC (JSON)"
-    });
-    opt_adc_btn.set_tooltip_text(Some("Isolated Multi-Gmail ADC JSON / `gcloud auth application-default login`"));
-    let opt_oc_btn = gtk4::Button::with_label(if oc_inst {
-        "◎ OpenCode (v✓)"
-    } else {
-        "◎ OpenCode"
-    });
-    opt_oc_btn.set_tooltip_text(Some("Isolated OpenCode account (`opencode --standalone auth login`) — OpenAI/Anthropic/Gemini/etc."));
-    let opt_codex_btn = gtk4::Button::with_label(if codex_inst {
-        "⌘ Codex (v✓)"
-    } else {
-        "⌘ Codex (OpenAI)"
-    });
-    opt_codex_btn.set_tooltip_text(Some("Isolated OpenAI Codex (`codex login`, `--device-auth`, or `--with-api-key`)"));
-    let opt_other_btn = gtk4::Button::with_label("⚙ Other AI (Claude/Gemini/Custom)");
-    opt_other_btn.set_tooltip_text(Some("Configure Claude Code, Gemini CLI, Ollama, Aider, or Custom AI CLI"));
+    let opt_gemini_btn = make_icon_btn(
+        "starred-symbolic",
+        Some(if agy_inst {
+            "Gemini (OAuth Ready)"
+        } else {
+            "Gemini (agy)"
+        }),
+        "Google OAuth via `agy acp --login` (Account A / Keyring)",
+        false,
+    );
+    let opt_adc_btn = make_icon_btn(
+        "mail-send-symbolic",
+        Some(if gcloud_inst {
+            "Gemini ADC (gcloud Ready)"
+        } else {
+            "Gemini ADC (JSON)"
+        }),
+        "Isolated Multi-Gmail ADC JSON / `gcloud auth application-default login`",
+        false,
+    );
+    let opt_oc_btn = make_icon_btn(
+        "utilities-terminal-symbolic",
+        Some(if oc_inst { "OpenCode (Installed)" } else { "OpenCode" }),
+        "Isolated OpenCode account (`opencode --standalone auth login`) — OpenAI/Anthropic/Gemini/etc.",
+        false,
+    );
+    let opt_codex_btn = make_icon_btn(
+        "utilities-terminal-symbolic",
+        Some(if codex_inst {
+            "Codex (Installed)"
+        } else {
+            "Codex (OpenAI)"
+        }),
+        "Isolated OpenAI Codex (`codex login`, `--device-auth`, or `--with-api-key`)",
+        false,
+    );
+    let opt_other_btn = make_icon_btn(
+        "preferences-system-symbolic",
+        Some("Other AI (Claude/Gemini/Custom)"),
+        "Configure Claude Code, Gemini CLI, Ollama, Aider, or Custom AI CLI",
+        false,
+    );
 
     opt_row.append(&opt_gemini_btn);
     opt_row.append(&opt_adc_btn);
@@ -444,8 +480,18 @@ pub fn open_login_account_dialog_with_option(
             }
         });
     }
-    let other_bind_btn = gtk4::Button::with_label("Bind Agent to Selected Other AI");
-    let other_run_btn = gtk4::Button::with_label("Run Custom AI Login in Terminal");
+    let other_bind_btn = make_icon_btn(
+        "object-select-symbolic",
+        Some("Bind Agent to Selected Other AI"),
+        "Bind selected custom AI CLI provider to agent",
+        false,
+    );
+    let other_run_btn = make_icon_btn(
+        "utilities-terminal-symbolic",
+        Some("Run Custom AI Login in Terminal"),
+        "Launch custom AI CLI login flow",
+        false,
+    );
     other_run_btn.add_css_class("suggested-action");
     let other_btn_row = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
     other_btn_row.append(&other_bind_btn);
@@ -571,7 +617,12 @@ pub fn open_login_account_dialog_with_option(
         .placeholder_text("Optional GOOGLE_CLOUD_QUOTA_PROJECT")
         .hexpand(true)
         .build();
-    let browse_adc_btn = gtk4::Button::with_label("Browse JSON");
+    let browse_adc_btn = make_icon_btn(
+        "folder-open-symbolic",
+        Some("Browse JSON"),
+        "Select external ADC credentials JSON file",
+        false,
+    );
 
     let win_br = win.clone();
     let ae_br = adc_entry.clone();
@@ -657,11 +708,31 @@ pub fn open_login_account_dialog_with_option(
         .xalign(0.0)
         .build();
     let adc_fix_btns = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
-    let switch_codex_btn = gtk4::Button::with_label("Switch to Isolated Codex Login");
+    let switch_codex_btn = make_icon_btn(
+        "utilities-terminal-symbolic",
+        Some("Switch to Isolated Codex Login"),
+        "Switch this slot to isolated OpenAI Codex home",
+        false,
+    );
     switch_codex_btn.add_css_class("suggested-action");
-    let switch_oc_btn = gtk4::Button::with_label("Switch to Isolated OpenCode Login");
-    let share_acct_a_btn = gtk4::Button::with_label("Use Verified Account A (Shared)");
-    let recheck_gcloud_btn = gtk4::Button::with_label("Re-Check `gcloud`");
+    let switch_oc_btn = make_icon_btn(
+        "utilities-terminal-symbolic",
+        Some("Switch to Isolated OpenCode Login"),
+        "Switch this slot to isolated OpenCode home",
+        false,
+    );
+    let share_acct_a_btn = make_icon_btn(
+        "object-select-symbolic",
+        Some("Use Verified Account A (Shared)"),
+        "Bind target agent to verified primary Account A",
+        false,
+    );
+    let recheck_gcloud_btn = make_icon_btn(
+        "view-refresh-symbolic",
+        Some("Re-Check `gcloud`"),
+        "Re-scan PATH for gcloud CLI",
+        false,
+    );
     adc_fix_btns.append(&switch_codex_btn);
     adc_fix_btns.append(&switch_oc_btn);
     adc_fix_btns.append(&share_acct_a_btn);
@@ -678,11 +749,26 @@ pub fn open_login_account_dialog_with_option(
         .hexpand(true)
         .build();
     term_hdr.add_css_class("neo-section-title");
-    let open_url_btn = gtk4::Button::with_label("Open Login URL");
+    let open_url_btn = make_icon_btn(
+        "system-run-symbolic",
+        Some("Open Login URL"),
+        "Open captured OAuth URL in browser",
+        false,
+    );
     open_url_btn.set_sensitive(false);
-    let device_login_btn = gtk4::Button::with_label("Device Code (--device-auth)");
+    let device_login_btn = make_icon_btn(
+        "dialog-password-symbolic",
+        Some("Device Code (--device-auth)"),
+        "Run headless device authorization login",
+        false,
+    );
     device_login_btn.set_visible(false);
-    let launch_login_btn = gtk4::Button::with_label("Start Interactive Login");
+    let launch_login_btn = make_icon_btn(
+        "utilities-terminal-symbolic",
+        Some("Start Interactive Login"),
+        "Launch CLI login session inside embedded terminal",
+        false,
+    );
     launch_login_btn.add_css_class("suggested-action");
     term_hdr_row.append(&term_hdr);
     term_hdr_row.append(&open_url_btn);
@@ -697,7 +783,12 @@ pub fn open_login_account_dialog_with_option(
         .show_peek_icon(true)
         .hexpand(true)
         .build();
-    let apikey_btn = gtk4::Button::with_label("Login via API Key");
+    let apikey_btn = make_icon_btn(
+        "dialog-password-symbolic",
+        Some("Login via API Key"),
+        "Authenticate Codex CLI using API key stdin without storing secret in DB",
+        false,
+    );
     apikey_row.append(&apikey_entry);
     apikey_row.append(&apikey_btn);
     apikey_row.set_visible(false);
@@ -725,7 +816,12 @@ pub fn open_login_account_dialog_with_option(
         .hexpand(true)
         .sensitive(false)
         .build();
-    let send_stdin_btn = gtk4::Button::with_label("Send Input");
+    let send_stdin_btn = make_icon_btn(
+        "document-send-symbolic",
+        Some("Send Input"),
+        "Send code or confirmation input to interactive CLI session",
+        false,
+    );
     send_stdin_btn.set_sensitive(false);
     stdin_row.append(&stdin_entry);
     stdin_row.append(&send_stdin_btn);
@@ -879,29 +975,46 @@ pub fn open_login_account_dialog_with_option(
                 launch_login_btn.remove_css_class("suggested-action");
                 verify_bind_btn.remove_css_class("suggested-action");
                 close_btn.add_css_class("suggested-action");
-                launch_login_btn.set_label(match mode {
+                let lbl = match mode {
                     AuthMode::OsKeyring => "Re-Login Google OAuth",
                     AuthMode::Adc => "Re-Login Isolated gcloud",
                     AuthMode::CodexHome => "Re-Login Codex Browser",
                     AuthMode::OpenCodeHome => "Re-Login OpenCode",
                     AuthMode::Mock => "Re-Verify Mock",
-                });
+                };
+                set_icon_btn(
+                    &launch_login_btn,
+                    "view-refresh-symbolic",
+                    Some(lbl),
+                    "Re-authenticate this verified account slot",
+                );
             } else if adc_blocked_no_gcloud {
                 close_btn.remove_css_class("suggested-action");
                 launch_login_btn.remove_css_class("suggested-action");
                 verify_bind_btn.remove_css_class("suggested-action");
-                launch_login_btn.set_label("gcloud CLI Not Installed");
+                set_icon_btn(
+                    &launch_login_btn,
+                    "dialog-warning-symbolic",
+                    Some("gcloud CLI Not Installed"),
+                    "Install gcloud CLI or switch slot to Codex/OpenCode/Account A",
+                );
             } else {
                 close_btn.remove_css_class("suggested-action");
                 verify_bind_btn.add_css_class("suggested-action");
                 launch_login_btn.add_css_class("suggested-action");
-                launch_login_btn.set_label(match mode {
+                let lbl = match mode {
                     AuthMode::OsKeyring => "Run Google OAuth (`agy acp --login`)",
                     AuthMode::Adc => "Run Isolated gcloud Login",
                     AuthMode::CodexHome => "Codex Browser Login (`codex login`)",
                     AuthMode::OpenCodeHome => "Run OpenCode Login (`opencode auth login`)",
                     AuthMode::Mock => "Verify Mock Slot",
-                });
+                };
+                set_icon_btn(
+                    &launch_login_btn,
+                    "utilities-terminal-symbolic",
+                    Some(lbl),
+                    "Launch CLI login session inside embedded terminal",
+                );
             }
         })
     };

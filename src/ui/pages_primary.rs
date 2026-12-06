@@ -3254,7 +3254,12 @@ impl AccountsPage {
                 profile.profile_id.as_str(),
                 "account-a" | "account-b" | "account-c" | "account-d"
             ) {
-                let rm_btn = gtk4::Button::with_label("Remove");
+                let rm_btn = make_icon_btn(
+                    "edit-delete-symbolic",
+                    Some("Remove"),
+                    "Remove custom account profile",
+                    true,
+                );
                 rm_btn.add_css_class("destructive-action");
                 let rt_rm = self.runtime.clone();
                 let pid_rm = profile.profile_id.clone();

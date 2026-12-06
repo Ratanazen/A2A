@@ -43,16 +43,14 @@ pub fn build_main_window(
     let root_vbox = gtk4::Box::new(gtk4::Orientation::Vertical, 0);
     window.set_content(Some(&root_vbox));
 
-    let toast_overlay = libadwaita::ToastOverlay::new();
-    toast_overlay.set_vexpand(true);
-    toast_overlay.set_hexpand(true);
+    let toast_host = crate::ui::toast::ToastHost::new(
+        crate::ui::toast::ToastPosition::BottomRight,
+        crate::ui::toast::ToastDirection::BottomUp,
+    );
 
-    let toast_ov_c = toast_overlay.clone();
+    let toast_host_c = toast_host.clone();
     let on_toast: Rc<dyn Fn(&str)> = Rc::new(move |msg: &str| {
-        let escaped = gtk4::glib::markup_escape_text(msg);
-        let toast = libadwaita::Toast::new(&escaped);
-        toast.set_timeout(3);
-        toast_ov_c.add_toast(toast);
+        toast_host_c.notify(msg);
     });
 
     // ---- Top HeaderBar ----
@@ -138,9 +136,21 @@ pub fn build_main_window(
     );
 
     let more_btn = gtk4::MenuButton::builder()
-        .label("More")
         .tooltip_text("More actions: tasks, agents, projects, invites, accounts")
         .build();
+    {
+        let mb_box = gtk4::Box::builder()
+            .orientation(gtk4::Orientation::Horizontal)
+            .spacing(5)
+            .valign(gtk4::Align::Center)
+            .build();
+        let mb_ico = gtk4::Image::from_icon_name("open-menu-symbolic");
+        mb_ico.set_pixel_size(15);
+        mb_box.append(&mb_ico);
+        mb_box.append(&gtk4::Label::new(Some("More")));
+        more_btn.set_child(Some(&mb_box));
+    }
+    more_btn.add_css_class("neo-icon-btn");
     more_btn.add_css_class("flat");
     let more_menu = gtk4::Box::new(gtk4::Orientation::Vertical, 2);
     more_menu.set_margin_top(6);
@@ -185,8 +195,8 @@ pub fn build_main_window(
         .hexpand(true)
         .vexpand(true)
         .build();
-    toast_overlay.set_child(Some(&hbox));
-    root_vbox.append(&toast_overlay);
+    toast_host.set_child(&hbox);
+    root_vbox.append(toast_host.widget());
 
     let sidebar = gtk4::Box::builder()
         .orientation(gtk4::Orientation::Vertical)
@@ -271,6 +281,9 @@ pub fn build_main_window(
 
     let reduced_motion = gtk4::Settings::default().is_some_and(|s| !s.is_gtk_enable_animations())
         || runtime.db.get_setting_or("reduced_motion", "false") == "true";
+    if reduced_motion {
+        window.add_css_class("neo-reduced-motion");
+    }
     let stack = gtk4::Stack::builder()
         .transition_type(if reduced_motion {
             gtk4::StackTransitionType::None
@@ -446,7 +459,6 @@ pub fn build_main_window(
         window.clone(),
         on_navigate,
         on_open_agent_logs.clone(),
-        on_open_composer.clone(),
         on_open_login.clone(),
         on_open_add_agent.clone(),
         on_open_add_task.clone(),
@@ -782,6 +794,7 @@ pub fn build_main_window(
     let rx = runtime.bus.subscribe();
     let rt_ev = runtime.clone();
     let stack_ev = stack.clone();
+    let win_ev_rm = window.clone();
     let of_ev = office_page.clone();
     let dp_ev = dashboard_page.clone();
     let ag_ev = agents_page.clone();
@@ -891,6 +904,11 @@ pub fn build_main_window(
                     let rm = gtk4::Settings::default().is_some_and(|s| !s.is_gtk_enable_animations())
                         || rt_ev.db.get_setting_or("reduced_motion", "false") == "true";
                     stack_ev.set_transition_duration(if rm { 0 } else { 120 });
+                    if rm {
+                        win_ev_rm.add_css_class("neo-reduced-motion");
+                    } else {
+                        win_ev_rm.remove_css_class("neo-reduced-motion");
+                    }
                     dp_ev.refresh_hero_and_cards();
                     dp_ev.refresh_workspace_and_queue();
                     of_ev.sync_from_backend(None);

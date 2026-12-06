@@ -2,6 +2,7 @@
 
 use crate::models::{AgentRole, ProjectRecord, WorkInvite, new_id, now_ts};
 use crate::runtime::AppRuntime;
+use crate::ui::widgets::make_icon_btn;
 use gtk4::prelude::*;
 use libadwaita::prelude::AdwWindowExt;
 use std::path::Path;
@@ -48,7 +49,12 @@ pub fn open_add_project_dialog(
         .placeholder_text("/path/to/your/project")
         .hexpand(true)
         .build();
-    let browse_btn = gtk4::Button::with_label("Browse Folder");
+    let browse_btn = make_icon_btn(
+        "folder-open-symbolic",
+        Some("Browse Folder"),
+        "Choose an existing workspace directory",
+        false,
+    );
     let name_entry = gtk4::Entry::builder()
         .placeholder_text("Project Name (auto-filled from folder)")
         .hexpand(true)
@@ -140,8 +146,13 @@ pub fn open_add_project_dialog(
         .spacing(10)
         .halign(gtk4::Align::End)
         .build();
-    let cancel_btn = gtk4::Button::with_label("Cancel");
-    let save_btn = gtk4::Button::with_label("Add Project");
+    let cancel_btn = make_icon_btn("window-close-symbolic", Some("Cancel"), "Cancel", false);
+    let save_btn = make_icon_btn(
+        "list-add-symbolic",
+        Some("Add Project"),
+        "Add project workspace and switch if checked",
+        false,
+    );
     save_btn.add_css_class("suggested-action");
     footer.append(&cancel_btn);
     footer.append(&save_btn);
@@ -363,9 +374,19 @@ pub fn open_work_invite_dialog(
         .spacing(10)
         .halign(gtk4::Align::End)
         .build();
-    let copy_btn = gtk4::Button::with_label("Copy Invite Brief");
-    let cancel_btn = gtk4::Button::with_label("Close");
-    let send_btn = gtk4::Button::with_label("Send Work Invite");
+    let copy_btn = make_icon_btn(
+        "edit-copy-symbolic",
+        Some("Copy Invite Brief"),
+        "Copy A2A work invite brief to clipboard",
+        false,
+    );
+    let cancel_btn = make_icon_btn("window-close-symbolic", Some("Close"), "Close modal", false);
+    let send_btn = make_icon_btn(
+        "mail-send-symbolic",
+        Some("Send Work Invite"),
+        "Send A2A work invite to selected agents",
+        false,
+    );
     send_btn.add_css_class("suggested-action");
     footer.append(&copy_btn);
     footer.append(&cancel_btn);

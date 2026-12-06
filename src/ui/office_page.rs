@@ -20,7 +20,7 @@ use crate::ui::shared_data_page::SharedDataStrip;
 use crate::ui::task_composer::TaskComposer;
 use crate::ui::widgets::{
     OpenAddTaskCb, OpenLoginCb, build_diagnostics_txt_report, clear_box, make_icon_btn, make_pill,
-    make_status_dot, save_text_file_dialog, status_pill_class,
+    make_status_dot, make_toggle_icon_btn, save_text_file_dialog, status_pill_class,
 };
 use gtk4::prelude::*;
 use std::cell::RefCell;
@@ -99,7 +99,6 @@ impl OfficePage {
         parent_win: libadwaita::ApplicationWindow,
         on_navigate: Rc<dyn Fn(&str)>,
         on_open_agent_logs: Rc<dyn Fn(&str)>,
-        on_open_composer: Rc<dyn Fn()>,
         on_open_login: OpenLoginCb,
         on_open_add_agent: Rc<dyn Fn()>,
         on_open_add_task: OpenAddTaskCb,
@@ -109,11 +108,11 @@ impl OfficePage {
     ) -> Self {
         let root = gtk4::Box::builder()
             .orientation(gtk4::Orientation::Vertical)
-            .spacing(8)
-            .margin_top(10)
-            .margin_bottom(10)
-            .margin_start(12)
-            .margin_end(12)
+            .spacing(5)
+            .margin_top(6)
+            .margin_bottom(6)
+            .margin_start(10)
+            .margin_end(10)
             .hexpand(true)
             .vexpand(true)
             .build();
@@ -228,10 +227,32 @@ impl OfficePage {
             let oaa = on_open_add_agent.clone();
             add_agent_hud_btn.connect_clicked(move |_| oaa());
         }
+        let report_hud_btn = make_icon_btn(
+            "document-save-as-symbolic",
+            Some("Report"),
+            "Export Redacted Diagnostics & A2A Report (.txt)",
+            true,
+        );
+        {
+            let rt_rep = runtime.clone();
+            let pw_rep = parent_win.clone();
+            let t_rep = on_toast.clone();
+            report_hud_btn.connect_clicked(move |_| {
+                let txt = build_diagnostics_txt_report(&rt_rep);
+                save_text_file_dialog(
+                    &pw_rep,
+                    "Export Neo A2A Studio Report (.txt)",
+                    "neo-a2a-studio-report.txt",
+                    txt,
+                    t_rep.clone(),
+                );
+            });
+        }
 
         for b in [
             &hud_gate_btn,
             &hud_ach_btn,
+            &report_hud_btn,
             &add_agent_hud_btn,
             &start_all_btn,
             &pause_resume_btn,
@@ -324,7 +345,8 @@ impl OfficePage {
             .margin_end(12)
             .build();
         zone_bar.add_css_class("neo-cam-bar");
-        for (lbl, zone_key, tip) in [
+        let zone_buttons: Rc<RefCell<Vec<gtk4::Button>>> = Rc::new(RefCell::new(Vec::new()));
+        for (idx, (lbl, zone_key, tip)) in [
             ("All", "all", "Fit whole isometric studio diorama (R)"),
             ("Mgr", "manager", "Focus Manager Command Suite"),
             ("Squad", "squad", "Focus Primary IT Squad (Agents 1-4)"),
@@ -332,7 +354,10 @@ impl OfficePage {
             ("Server", "server", "Focus Server Rack Room"),
             ("Meet", "meeting", "Focus Meeting & A2A Comms Room"),
             ("Lounge", "relax", "Focus Relaxation Lounge"),
-        ] {
+        ]
+        .into_iter()
+        .enumerate()
+        {
             let zbtn = gtk4::Button::builder()
                 .label(lbl)
                 .tooltip_text(tip)
@@ -340,13 +365,22 @@ impl OfficePage {
                 .build();
             zbtn.add_css_class("flat");
             zbtn.add_css_class("neo-zone-pill");
+            if idx == 0 {
+                zbtn.add_css_class("neo-zone-pill-active");
+            }
             let w_z = world.clone();
             let c_z = canvas.clone();
+            let zbs = zone_buttons.clone();
             let zk = zone_key;
-            zbtn.connect_clicked(move |_| {
+            zbtn.connect_clicked(move |clicked| {
+                for b in zbs.borrow().iter() {
+                    b.remove_css_class("neo-zone-pill-active");
+                }
+                clicked.add_css_class("neo-zone-pill-active");
                 w_z.borrow_mut().set_camera_preset(zk);
                 c_z.queue_draw();
             });
+            zone_buttons.borrow_mut().push(zbtn.clone());
             zone_bar.append(&zbtn);
         }
         overlay.add_overlay(&zone_bar);
@@ -370,27 +404,26 @@ impl OfficePage {
             "Clear active A2A beam arcs",
             true,
         );
-        let freeze_anim_btn = gtk4::ToggleButton::builder()
-            .label("Freeze")
-            .active(false)
-            .tooltip_text("Freeze / Resume isometric office animations")
-            .valign(gtk4::Align::Center)
-            .build();
-        freeze_anim_btn.add_css_class("neo-btn-mini");
-        let grid_tgl_btn = gtk4::ToggleButton::builder()
-            .label("Grid")
-            .active(true)
-            .tooltip_text("Toggle isometric floor tile grid")
-            .valign(gtk4::Align::Center)
-            .build();
-        grid_tgl_btn.add_css_class("neo-btn-mini");
-        let plates_tgl_btn = gtk4::ToggleButton::builder()
-            .label("Plates")
-            .active(true)
-            .tooltip_text("Toggle floating workstation plates & zone labels")
-            .valign(gtk4::Align::Center)
-            .build();
-        plates_tgl_btn.add_css_class("neo-btn-mini");
+        let freeze_anim_btn = make_toggle_icon_btn(
+            "media-playback-pause-symbolic",
+            Some("Freeze"),
+            "Freeze / Resume isometric office animations",
+            true,
+        );
+        let grid_tgl_btn = make_toggle_icon_btn(
+            "view-grid-symbolic",
+            Some("Grid"),
+            "Toggle isometric floor tile grid",
+            true,
+        );
+        grid_tgl_btn.set_active(true);
+        let plates_tgl_btn = make_toggle_icon_btn(
+            "dialog-information-symbolic",
+            Some("Plates"),
+            "Toggle floating workstation plates & zone labels",
+            true,
+        );
+        plates_tgl_btn.set_active(true);
         cam_bar.append(&clear_beams_btn);
         cam_bar.append(&freeze_anim_btn);
         cam_bar.append(&grid_tgl_btn);
@@ -406,18 +439,18 @@ impl OfficePage {
         // Right Panel: LiveMonitor KPIs + Contextual Inspector Drawer
         let inspector_card = gtk4::Box::builder()
             .orientation(gtk4::Orientation::Vertical)
-            .spacing(6)
-            .width_request(356)
-            .margin_start(6)
+            .spacing(5)
+            .width_request(336)
+            .margin_start(4)
             .hexpand(false)
             .vexpand(true)
             .build();
         inspector_card.add_css_class("neo-card");
 
-        // Pinned LiveMonitor Strip (Active Agents, Total Tasks, Completed, Running, CPU/RAM/Disk, Success Rate)
+        // Pinned LiveMonitor Strip
         let mon_grid = gtk4::Grid::builder()
-            .column_spacing(6)
-            .row_spacing(6)
+            .column_spacing(5)
+            .row_spacing(5)
             .column_homogeneous(true)
             .build();
         let make_mon_tile = |title: &str, col: i32, row: i32| -> gtk4::Label {
@@ -444,16 +477,17 @@ impl OfficePage {
         inspector_card.append(&mon_grid);
         inspector_card.append(&gtk4::Separator::new(gtk4::Orientation::Horizontal));
 
-        let insp_hdr = gtk4::Box::new(gtk4::Orientation::Vertical, 2);
+        let insp_hdr = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
         let inspector_title = gtk4::Label::builder()
             .label("Manager HQ")
             .xalign(0.0)
             .ellipsize(gtk4::pango::EllipsizeMode::End)
             .build();
-        inspector_title.add_css_class("neo-page-header");
+        inspector_title.add_css_class("neo-section-title");
         let inspector_sub = gtk4::Label::builder()
-            .label("Select agent or room")
-            .xalign(0.0)
+            .label("")
+            .xalign(1.0)
+            .hexpand(true)
             .ellipsize(gtk4::pango::EllipsizeMode::End)
             .build();
         inspector_sub.add_css_class("neo-muted");
@@ -469,7 +503,7 @@ impl OfficePage {
             .build();
         let inspector_box = gtk4::Box::builder()
             .orientation(gtk4::Orientation::Vertical)
-            .spacing(10)
+            .spacing(7)
             .build();
         insp_scroll.set_child(Some(&inspector_box));
         inspector_card.append(&insp_scroll);
@@ -477,11 +511,10 @@ impl OfficePage {
 
         root.append(&center_split);
 
-        // ---- 3. Bottom Live Activity Ticker + Game Bottom Navigation ----
+        // ---- 3. Bottom Shared Data Strip + Live Activity Ticker ----
         let atlas = Rc::new(RefCell::new(PixelSpriteAtlas::default()));
         let last_sys_snap = Rc::new(RefCell::new(None));
 
-        // ---- 1.7. Shared Data strip: visual link between the project vault and agents ----
         let shared_strip = SharedDataStrip::new(runtime.clone(), on_toast.clone());
         root.append(&shared_strip.root);
 
@@ -489,7 +522,7 @@ impl OfficePage {
         ticker.add_css_class("neo-card-subtle");
         let ticker_pill = make_pill("LIVE", "pill-running");
         let ticker_lbl = gtk4::Label::builder()
-            .label("Studio ready. Real-time logs and A2A handoffs appear here.")
+            .label("Studio ready.")
             .xalign(0.0)
             .hexpand(true)
             .ellipsize(gtk4::pango::EllipsizeMode::End)
@@ -498,71 +531,6 @@ impl OfficePage {
         ticker.append(&ticker_pill);
         ticker.append(&ticker_lbl);
         root.append(&ticker);
-
-        // Bottom Game Navigation Dock: Work | Team | Projects | Deploy | Rewards | Reports
-        let bottom_nav = gtk4::Box::builder()
-            .orientation(gtk4::Orientation::Horizontal)
-            .spacing(8)
-            .homogeneous(true)
-            .build();
-        bottom_nav.add_css_class("neo-game-dock");
-
-        let btn_work = make_icon_btn("document-send-symbolic", Some("Work"), "Assign Work & Prompt AI Squad", true);
-        btn_work.add_css_class("suggested-action");
-        let btn_team = make_icon_btn("system-users-symbolic", Some("Team"), "Manage AI Agents & Squad", true);
-        let btn_projects = make_icon_btn("folder-symbolic", Some("Projects"), "Manage Projects & Git Worktrees", true);
-        let btn_data = make_icon_btn("folder-documents-symbolic", Some("Data"), "Open project-shared data vault", true);
-        let btn_deploy = make_icon_btn("emblem-default-symbolic", Some("Deploy"), "Review Gates & Approve Worktree Patches", true);
-        let btn_rewards = make_icon_btn("starred-symbolic", Some("Rewards"), "XP, Coins, Office Upgrades & Achievements", true);
-        let btn_reports = make_icon_btn("document-save-as-symbolic", Some("Reports"), "Export Redacted Diagnostics & A2A Report (.txt)", true);
-
-        {
-            let oc = on_open_composer.clone();
-            btn_work.connect_clicked(move |_| oc());
-        }
-        {
-            let nav = on_navigate.clone();
-            btn_team.connect_clicked(move |_| nav("agents"));
-        }
-        {
-            let nav = on_navigate.clone();
-            btn_projects.connect_clicked(move |_| nav("project"));
-        }
-        {
-            let nav = on_navigate.clone();
-            btn_data.connect_clicked(move |_| nav("shared"));
-        }
-        {
-            let nav = on_navigate.clone();
-            btn_deploy.connect_clicked(move |_| nav("tasks"));
-        }
-        {
-            let pw = parent_win.clone();
-            let rt_r = runtime.clone();
-            let t_r = on_toast.clone();
-            btn_rewards.connect_clicked(move |_| {
-                open_achievements_milestones_dialog(&pw, rt_r.clone(), t_r.clone());
-            });
-        }
-        {
-            let rt_rep = runtime.clone();
-            let pw_rep = parent_win.clone();
-            let t_rep = on_toast.clone();
-            btn_reports.connect_clicked(move |_| {
-                let txt = build_diagnostics_txt_report(&rt_rep);
-                save_text_file_dialog(
-                    &pw_rep,
-                    "Export Neo A2A Studio Report (.txt)",
-                    "neo-a2a-studio-report.txt",
-                    txt,
-                    t_rep.clone(),
-                );
-            });
-        }
-        for b in [&btn_work, &btn_team, &btn_projects, &btn_data, &btn_deploy, &btn_rewards, &btn_reports] {
-            bottom_nav.append(b);
-        }
-        root.append(&bottom_nav);
 
         let page = Self {
             root,

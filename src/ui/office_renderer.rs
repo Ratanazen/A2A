@@ -556,13 +556,13 @@ fn draw_floor_and_zones(
             cr.translate(cx, cy);
             cr.scale(1.0, ry / rx.max(1.0));
             cr.arc(0.0, 0.0, rx, 0.0, 2.0 * PI);
-            cr.set_source_rgba(0.24, 0.44, 0.88, 0.36);
+            cr.set_source_rgba(0.24, 0.48, 0.92, 0.42);
             let _ = cr.fill();
-            cr.arc(0.0, 0.0, rx * 0.58, 0.0, 2.0 * PI);
-            cr.set_source_rgba(0.16, 0.80, 1.0, 0.38);
+            cr.arc(0.0, 0.0, rx * 0.62, 0.0, 2.0 * PI);
+            cr.set_source_rgba(0.16, 0.82, 1.0, 0.46);
             let _ = cr.fill();
-            cr.arc(0.0, 0.0, rx * 0.25, 0.0, 2.0 * PI);
-            cr.set_source_rgba(0.62, 0.40, 1.0, 0.46);
+            cr.arc(0.0, 0.0, rx * 0.28, 0.0, 2.0 * PI);
+            cr.set_source_rgba(0.76, 0.94, 1.0, 0.56);
             let _ = cr.fill();
             let _ = cr.restore();
             gy += 2.0;
@@ -1318,6 +1318,11 @@ fn draw_storage_unit(
             let _ = cr.stroke();
         }
     }
+    // Glowing telemetry status strip on Shared Data printer
+    let (px, py) = cam.to_screen(gx - 0.24, gy + 0.25, 1.18);
+    cr.arc(px, py, 2.1, 0.0, 2.0 * PI);
+    cr.set_source_rgba(0.24, 0.96, 0.78, 0.95);
+    let _ = cr.fill();
 
     let (cx, cy) = cam.to_screen(gx, gy, 0.65);
     let r = cam.tile_w * 0.80;
@@ -2057,12 +2062,25 @@ fn draw_agent_workstation(
     );
 
     if active {
+        let pulse = (world.time_sec * 3.4).sin() * 0.5 + 0.5;
+        let (fx, fy) = cam.to_screen(gx, gy, 0.03);
+        let rx = cam.tile_w * (0.86 + 0.14 * pulse);
+        let ry = cam.tile_h * (0.86 + 0.14 * pulse);
+        let _ = cr.save();
+        cr.translate(fx, fy);
+        cr.scale(1.0, ry / rx.max(1.0));
+        cr.arc(0.0, 0.0, rx, 0.0, 2.0 * PI);
+        cr.set_source_rgba(desk.accent.0, desk.accent.1, desk.accent.2, 0.36 + 0.28 * pulse);
+        cr.set_line_width(1.8);
+        let _ = cr.stroke();
+        let _ = cr.restore();
+
         let (lx, ly) = cam.to_screen(gx, gy, 0.88);
-        let glow = cairo::RadialGradient::new(lx, ly, 2.0, lx, ly, cam.tile_w * 0.95);
-        glow.add_color_stop_rgba(0.0, desk.accent.0, desk.accent.1, desk.accent.2, 0.26);
+        let glow = cairo::RadialGradient::new(lx, ly, 2.0, lx, ly, cam.tile_w * 0.98);
+        glow.add_color_stop_rgba(0.0, desk.accent.0, desk.accent.1, desk.accent.2, 0.28 + 0.08 * pulse);
         glow.add_color_stop_rgba(1.0, desk.accent.0, desk.accent.1, desk.accent.2, 0.0);
         let _ = cr.set_source(&glow);
-        cr.arc(lx, ly, cam.tile_w * 0.95, 0.0, 2.0 * PI);
+        cr.arc(lx, ly, cam.tile_w * 0.98, 0.0, 2.0 * PI);
         let _ = cr.fill();
     }
 

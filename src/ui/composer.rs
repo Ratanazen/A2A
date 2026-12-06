@@ -2,7 +2,7 @@
 
 use crate::models::{SubmissionReceipt, TaskPriority};
 use crate::runtime::AppRuntime;
-use crate::ui::widgets::{clear_box, make_pill};
+use crate::ui::widgets::{clear_box, make_icon_btn, make_pill};
 use gtk4::prelude::*;
 use libadwaita::prelude::*;
 use std::collections::HashMap;
@@ -162,8 +162,18 @@ pub fn open_prompt_composer(
         .spacing(12)
         .halign(gtk4::Align::End)
         .build();
-    let send_sel_btn = gtk4::Button::with_label("Send to Selected Agents");
-    let send_all_btn = gtk4::Button::with_label("Send to All Agents");
+    let send_sel_btn = make_icon_btn(
+        "mail-send-symbolic",
+        Some("Send to Selected Agents"),
+        "Dispatch prompt to checked agents",
+        false,
+    );
+    let send_all_btn = make_icon_btn(
+        "document-send-symbolic",
+        Some("Send to All Agents"),
+        "Broadcast prompt to all enabled agents",
+        false,
+    );
     send_all_btn.add_css_class("suggested-action");
     btn_bar.append(&send_sel_btn);
     btn_bar.append(&send_all_btn);

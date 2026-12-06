@@ -531,7 +531,12 @@ pub fn open_task_result_review_dialog(
         footer.append(&accept_btn);
     }
 
-    let close_btn = gtk4::Button::with_label("Close");
+    let close_btn = make_icon_btn(
+        "window-close-symbolic",
+        Some("Close"),
+        "Close dialog",
+        false,
+    );
     let w_cl = win.clone();
     close_btn.connect_clicked(move |_| w_cl.close());
     footer.append(&close_btn);

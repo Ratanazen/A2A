@@ -115,14 +115,14 @@ impl IsoCamera {
         let h = height.max(240.0);
         let rows = grid_rows.max(GRID_ROWS);
         let span_units = (GRID_COLS + rows) * 0.5;
-        let base_tile_w = ((w * 0.92) / (span_units + 0.5))
-            .min((h * 0.86) / (span_units * 0.66))
-            .clamp(22.0, 96.0);
+        let base_tile_w = ((w * 0.96) / (span_units + 0.15))
+            .min((h * 0.92) / (span_units * 0.56))
+            .clamp(24.0, 96.0);
         let tile_w = base_tile_w * user_zoom.clamp(0.55, 2.2);
         let tile_h = tile_w * 0.5;
         let cy_grid = rows * 0.5;
         let origin_x = (w * 0.5) - (9.0 - cy_grid) * 0.5 * tile_w + pan_x;
-        let origin_y = (h * 0.5) - ((9.0 + cy_grid) * 0.5 - 0.6) * tile_h + pan_y;
+        let origin_y = (h * 0.5) - ((9.0 + cy_grid) * 0.5 - 0.5) * tile_h + pan_y;
         Self {
             origin_x,
             origin_y,
@@ -712,8 +712,13 @@ impl OfficeWorld {
 
             if just_completed_task {
                 sim.celebrate_until = now + 3.6;
-                sim.bubble = Some(("Task Done ✓".into(), now + 3.2));
-                self.spawn_xp_popup(seat_gx, seat_gy, "+35 XP ✓", (0.34, 0.96, 0.78));
+                sim.bubble = Some(("Done".into(), now + 2.6));
+                let covered_by_delta = delta.is_some_and(|d| {
+                    d.newly_completed_tasks.iter().any(|(_, owner, _)| owner == &prof.agent_id)
+                });
+                if !covered_by_delta {
+                    self.spawn_xp_popup(seat_gx, seat_gy, "+35 XP", (0.34, 0.96, 0.78));
+                }
             }
 
             Self::reconcile_character_behavior(&mut sim, prof, now);
@@ -734,8 +739,8 @@ impl OfficeWorld {
             }
             if !d.newly_completed_workflows.is_empty() {
                 self.manager.celebrate_until = now + 4.5;
-                self.manager.bubble = Some(("Deployment Complete! 🎉".into(), now + 4.2));
-                self.spawn_celebration(9.3, 8.5, "WORKFLOW SHIPPED +100 XP!");
+                self.manager.bubble = Some(("Shipped!".into(), now + 3.8));
+                self.spawn_celebration(9.3, 8.5, "+100 XP");
                 for ag in &mut self.agents {
                     if ag.status != AgentStatus::Stopped {
                         ag.celebrate_until = now + 4.5;
@@ -745,20 +750,16 @@ impl OfficeWorld {
             if d.newly_unlocked.len() == 1 {
                 let ach = &d.newly_unlocked[0];
                 self.spawn_celebration(
-                    self.manager.pos.0,
-                    self.manager.pos.1,
-                    &format!("Unlocked: {} (+{} XP)", ach.title, ach.xp_bonus),
+                    1.9,
+                    1.9,
+                    &format!("+{} XP", ach.xp_bonus),
                 );
             } else if d.newly_unlocked.len() > 1 {
                 let total_bonus: u64 = d.newly_unlocked.iter().map(|a| a.xp_bonus).sum();
                 self.spawn_celebration(
-                    self.manager.pos.0,
-                    self.manager.pos.1,
-                    &format!(
-                        "Unlocked {} Achievements (+{} XP)",
-                        d.newly_unlocked.len(),
-                        total_bonus
-                    ),
+                    1.9,
+                    1.9,
+                    &format!("{}x +{total_bonus} XP", d.newly_unlocked.len()),
                 );
             }
         }

@@ -294,6 +294,7 @@ pub struct AgentSessionManager {
     states: Arc<Mutex<HashMap<String, AgentRuntimeState>>>,
     workers: Arc<Mutex<HashMap<String, Arc<WorkerCtl>>>>,
     hook: Arc<Mutex<Option<CompletionHook>>>,
+    quota_eval_lock: Arc<tokio::sync::Mutex<()>>,
 }
 
 impl AgentSessionManager {
@@ -320,6 +321,7 @@ impl AgentSessionManager {
             states: Arc::new(Mutex::new(states)),
             workers: Arc::new(Mutex::new(HashMap::new())),
             hook: Arc::new(Mutex::new(None)),
+            quota_eval_lock: Arc::new(tokio::sync::Mutex::new(())),
         }
     }
 
@@ -345,6 +347,11 @@ impl AgentSessionManager {
 
     /// Enforce Manager 5% Quota Reserve Cutoff (non-starting helper safe to call from worker_loop).
     pub async fn trigger_quota_reserve_cutoffs(&self) -> Vec<String> {
+        let _guard = self.quota_eval_lock.lock().await;
+        self.trigger_quota_reserve_cutoffs_locked().await
+    }
+
+    async fn trigger_quota_reserve_cutoffs_locked(&self) -> Vec<String> {
         use crate::models::{A2AMessage, AuthVerificationStatus, MessageType};
 
         let reserve_pct = self.db.token_reserve_percent();
@@ -427,8 +434,9 @@ impl AgentSessionManager {
     pub async fn evaluate_quota_reserve_and_recovery(&self) -> QuotaGuardReport {
         use crate::models::{A2AMessage, AuthVerificationStatus, MessageType};
 
+        let _guard = self.quota_eval_lock.lock().await;
         let report = QuotaGuardReport {
-            newly_guarded: self.trigger_quota_reserve_cutoffs().await,
+            newly_guarded: self.trigger_quota_reserve_cutoffs_locked().await,
             ..Default::default()
         };
         let mut report = report;

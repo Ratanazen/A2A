@@ -797,7 +797,12 @@ pub fn open_info_dialog(
     body.append(&card);
 
     if let Some(edit_cb) = on_edit {
-        let edit_btn = gtk4::Button::with_label("Edit...");
+        let edit_btn = make_icon_btn(
+            "document-edit-symbolic",
+            Some("Edit..."),
+            "Edit details",
+            false,
+        );
         edit_btn.add_css_class("suggested-action");
         let w_c = win.clone();
         edit_btn.connect_clicked(move |_| {
@@ -807,7 +812,7 @@ pub fn open_info_dialog(
         footer.append(&edit_btn);
     }
 
-    let close_btn = gtk4::Button::with_label("Close");
+    let close_btn = make_icon_btn("window-close-symbolic", Some("Close"), "Close dialog", false);
     let w_cl = win.clone();
     close_btn.connect_clicked(move |_| w_cl.close());
     footer.append(&close_btn);
@@ -989,12 +994,17 @@ pub fn open_edit_agent_dialog(
     card.append(&inst_sc);
     body.append(&card);
 
-    let cancel_btn = gtk4::Button::with_label("Cancel");
+    let cancel_btn = make_icon_btn("window-close-symbolic", Some("Cancel"), "Cancel changes", false);
     let wc = win.clone();
     cancel_btn.connect_clicked(move |_| wc.close());
     footer.append(&cancel_btn);
 
-    let login_btn = gtk4::Button::with_label("Login Account...");
+    let login_btn = make_icon_btn(
+        "dialog-password-symbolic",
+        Some("Login Account..."),
+        "Open account login and credential binding dialog",
+        false,
+    );
     let aid_lg = profile.agent_id.clone();
     let ol_c = on_open_login;
     let w_lg = win.clone();
@@ -1004,7 +1014,12 @@ pub fn open_edit_agent_dialog(
     });
     footer.append(&login_btn);
 
-    let del_btn = gtk4::Button::with_label("Delete Agent");
+    let del_btn = make_icon_btn(
+        "edit-delete-symbolic",
+        Some("Delete Agent"),
+        "Delete this custom agent profile",
+        false,
+    );
     del_btn.add_css_class("destructive-action");
     if !profile.is_custom {
         del_btn.set_sensitive(false);
@@ -1041,7 +1056,12 @@ pub fn open_edit_agent_dialog(
     }
     footer.append(&del_btn);
 
-    let save_btn = gtk4::Button::with_label("Save & Update Agent");
+    let save_btn = make_icon_btn(
+        "document-save-symbolic",
+        Some("Save & Update Agent"),
+        "Save updated agent configuration",
+        false,
+    );
     save_btn.add_css_class("suggested-action");
     let w_sv = win.clone();
     save_btn.connect_clicked(move |_| {
@@ -1255,12 +1275,17 @@ pub fn open_edit_task_dialog(
     card.append(&ac_entry);
     body.append(&card);
 
-    let cancel_btn = gtk4::Button::with_label("Close");
+    let cancel_btn = make_icon_btn("window-close-symbolic", Some("Close"), "Close dialog", false);
     let wc = win.clone();
     cancel_btn.connect_clicked(move |_| wc.close());
     footer.append(&cancel_btn);
 
-    let del_btn = gtk4::Button::with_label("Delete Task");
+    let del_btn = make_icon_btn(
+        "edit-delete-symbolic",
+        Some("Delete Task"),
+        "Remove this task permanently",
+        false,
+    );
     del_btn.add_css_class("destructive-action");
     let rt_del = runtime.clone();
     let tid_del = task.task_id.clone();
@@ -1276,7 +1301,12 @@ pub fn open_edit_task_dialog(
     });
     footer.append(&del_btn);
 
-    let save_btn = gtk4::Button::with_label("Save & Update Task");
+    let save_btn = make_icon_btn(
+        "document-save-symbolic",
+        Some("Save & Update Task"),
+        "Save updated task fields",
+        false,
+    );
     save_btn.add_css_class("suggested-action");
     save_btn.set_sensitive(task.status != TaskStatus::Running);
     let w_sv = win.clone();
@@ -1363,7 +1393,12 @@ pub fn open_edit_project_dialog(
 
     let name_entry = gtk4::Entry::builder().text(&proj.name).hexpand(true).build();
     let path_entry = gtk4::Entry::builder().text(&proj.path).hexpand(true).build();
-    let browse_btn = gtk4::Button::with_label("Browse Folder");
+    let browse_btn = make_icon_btn(
+        "folder-open-symbolic",
+        Some("Browse Folder"),
+        "Select project folder",
+        false,
+    );
     let desc_entry = gtk4::Entry::builder().text(&proj.description).hexpand(true).build();
     let preview_lbl = gtk4::Label::builder().label("").xalign(0.0).wrap(true).build();
     preview_lbl.add_css_class("neo-mono");
@@ -1425,12 +1460,17 @@ pub fn open_edit_project_dialog(
     card.append(&active_chk);
     body.append(&card);
 
-    let cancel_btn = gtk4::Button::with_label("Cancel");
+    let cancel_btn = make_icon_btn("window-close-symbolic", Some("Cancel"), "Cancel changes", false);
     let wc = win.clone();
     cancel_btn.connect_clicked(move |_| wc.close());
     footer.append(&cancel_btn);
 
-    let del_btn = gtk4::Button::with_label("Delete Project");
+    let del_btn = make_icon_btn(
+        "edit-delete-symbolic",
+        Some("Delete Project"),
+        "Remove saved project bookmark",
+        false,
+    );
     del_btn.add_css_class("destructive-action");
     del_btn.set_sensitive(runtime.db.list_projects().len() > 1);
     let rt_del = runtime.clone();
@@ -1449,7 +1489,12 @@ pub fn open_edit_project_dialog(
     });
     footer.append(&del_btn);
 
-    let save_btn = gtk4::Button::with_label("Save & Update Project");
+    let save_btn = make_icon_btn(
+        "document-save-symbolic",
+        Some("Save & Update Project"),
+        "Save updated project bookmark",
+        false,
+    );
     save_btn.add_css_class("suggested-action");
     let w_sv = win.clone();
     save_btn.connect_clicked(move |_| {

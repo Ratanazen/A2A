@@ -257,16 +257,35 @@ pub fn open_prompt_dialog(
 
     let actions = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
     actions.set_halign(gtk4::Align::End);
-    let copy_btn = gtk4::Button::with_label("Copy Prompt");
+    let copy_btn = make_icon_btn(
+        "edit-copy-symbolic",
+        Some("Copy Prompt"),
+        "Copy full prompt to clipboard",
+        false,
+    );
     let copy_text_owned = prompt.to_string();
     copy_btn.connect_clicked(move |btn| {
         if copy_text(&copy_text_owned) {
-            flash_label(btn, "Copy Prompt", "Copied ✓");
+            set_icon_btn(btn, "object-select-symbolic", Some("Copied"), "Copied to clipboard");
+            let b_c = btn.clone();
+            gtk4::glib::timeout_add_local_once(std::time::Duration::from_millis(1400), move || {
+                set_icon_btn(
+                    &b_c,
+                    "edit-copy-symbolic",
+                    Some("Copy Prompt"),
+                    "Copy full prompt to clipboard",
+                );
+            });
         }
     });
     actions.append(&copy_btn);
     if let Some(edit) = on_edit {
-        let edit_btn = gtk4::Button::with_label("Edit Prompt");
+        let edit_btn = make_icon_btn(
+            "document-edit-symbolic",
+            Some("Edit Prompt"),
+            "Edit prompt in composer",
+            false,
+        );
         let win_c = win.clone();
         edit_btn.connect_clicked(move |_| {
             win_c.close();
@@ -274,7 +293,12 @@ pub fn open_prompt_dialog(
         });
         actions.append(&edit_btn);
     }
-    let close_btn = gtk4::Button::with_label("Close");
+    let close_btn = make_icon_btn(
+        "window-close-symbolic",
+        Some("Close"),
+        "Close prompt viewer",
+        false,
+    );
     close_btn.add_css_class("suggested-action");
     let win_c = win.clone();
     close_btn.connect_clicked(move |_| win_c.close());
