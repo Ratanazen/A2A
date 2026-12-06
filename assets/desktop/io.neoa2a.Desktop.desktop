@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Neo A2A Desktop
+GenericName=Multi-Agent AI Coding Orchestrator & Pixel Office
+Comment=2D Pixel-Art Isometric AI Agent Office Simulation & Orchestrator (agy, Codex, OpenCode, Gemini)
+Exec=neo-a2a-desktop
+Icon=io.neoa2a.Desktop
+Terminal=false
+Categories=Development;IDE;
+Keywords=AI;Agent;A2A;Orchestrator;PixelArt;Isometric;Game;Gemini;Codex;OpenCode;agy;GTK4;
+StartupNotify=true
+StartupWMClass=io.neoa2a.Desktop

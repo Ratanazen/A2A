@@ -1,0 +1,89 @@
+{
+  "app": {
+    "name": "Neo A2A Desktop",
+    "cli_binary": "agy",
+    "default_timeout_seconds": 180,
+    "default_max_retries": 2,
+    "max_fix_cycles": 2,
+    "approval_mode": "approval_required",
+    "worktree_root": "~/.local/share/neo-a2a-desktop/worktrees"
+  },
+  "accounts": [
+    {
+      "profile_id": "account-a",
+      "name": "Account A",
+      "account_hint": "primary-keyring-account",
+      "auth_mode": "os_keyring",
+      "notes": "Uses native OS Secret Service keyring session (single consumer login supported by agy v1.5.22)."
+    },
+    {
+      "profile_id": "account-b",
+      "name": "Account B",
+      "account_hint": "isolated-adc-slot-b",
+      "auth_mode": "adc",
+      "gcloud_config_dir": "~/.config/neo-a2a-desktop/gcloud/account-b",
+      "adc_credentials_path": "",
+      "gcp_project_id": "your-gcp-project-b"
+    },
+    {
+      "profile_id": "account-c",
+      "name": "Account C",
+      "account_hint": "isolated-adc-slot-c",
+      "auth_mode": "adc",
+      "gcloud_config_dir": "~/.config/neo-a2a-desktop/gcloud/account-c",
+      "adc_credentials_path": "",
+      "gcp_project_id": "your-gcp-project-c"
+    },
+    {
+      "profile_id": "account-d",
+      "name": "Account D",
+      "account_hint": "isolated-adc-slot-d",
+      "auth_mode": "adc",
+      "gcloud_config_dir": "~/.config/neo-a2a-desktop/gcloud/account-d",
+      "adc_credentials_path": "",
+      "gcp_project_id": "your-gcp-project-d"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "architect",
+      "role": "architect",
+      "model": "gemini-4-carbon-high",
+      "cli_mode": "plan",
+      "effort": "high",
+      "sandbox": true,
+      "isolate_worktree": false,
+      "auth_profile_id": "account-a"
+    },
+    {
+      "agent_id": "developer",
+      "role": "developer",
+      "model": "gemini-4-carbon-high",
+      "cli_mode": "accept-edits",
+      "effort": "high",
+      "sandbox": true,
+      "isolate_worktree": true,
+      "auth_profile_id": "account-a"
+    },
+    {
+      "agent_id": "tester",
+      "role": "tester",
+      "model": "gemini-4-carbon-high",
+      "cli_mode": "auto",
+      "effort": "medium",
+      "sandbox": true,
+      "isolate_worktree": true,
+      "auth_profile_id": "account-a"
+    },
+    {
+      "agent_id": "reviewer",
+      "role": "reviewer",
+      "model": "gemini-4-carbon-high",
+      "cli_mode": "plan",
+      "effort": "high",
+      "sandbox": true,
+      "isolate_worktree": true,
+      "auth_profile_id": "account-a"
+    }
+  ]
+}

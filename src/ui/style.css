@@ -1,0 +1,613 @@
+/* Neo A2A Desktop — Dark macOS-inspired GTK4 / Libadwaita Theme */
+
+window.neo-window {
+    background: linear-gradient(180deg, #0d111a 0%, #111622 50%, #0b0f17 100%);
+    color: #e6ecf8;
+}
+
+.neo-topbar {
+    background-color: #101521;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 12px;
+}
+
+.neo-sidebar {
+    background-color: #0e131e;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.neo-nav-list {
+    background-color: transparent;
+}
+
+.neo-nav-list row {
+    border-radius: 10px;
+    margin: 2px 10px;
+    padding: 9px 12px;
+    transition: background-color 140ms ease;
+}
+
+.neo-nav-list row:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.neo-nav-list row:selected {
+    background: linear-gradient(90deg, rgba(42, 114, 246, 0.85), rgba(37, 99, 235, 0.45));
+    color: #ffffff;
+}
+
+.neo-hero {
+    background: linear-gradient(135deg, rgba(22, 34, 62, 0.92), rgba(17, 23, 38, 0.96));
+    border: 1px solid rgba(90, 150, 255, 0.25);
+    border-radius: 16px;
+    padding: 16px 20px;
+}
+
+.neo-card {
+    background-color: rgba(22, 27, 40, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+
+.neo-card-subtle {
+    background-color: rgba(17, 22, 34, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+
+/* 4-Agent Glowing Role Cards matching Neo A2A Desktop identity */
+.agent-card-1 {
+    background: linear-gradient(180deg, rgba(16, 46, 94, 0.58) 0%, rgba(16, 24, 42, 0.96) 100%);
+    border: 1.5px solid rgba(56, 152, 255, 0.58);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.agent-card-2 {
+    background: linear-gradient(180deg, rgba(14, 64, 52, 0.58) 0%, rgba(14, 26, 26, 0.96) 100%);
+    border: 1.5px solid rgba(48, 209, 130, 0.58);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.agent-card-3 {
+    background: linear-gradient(180deg, rgba(58, 26, 86, 0.58) 0%, rgba(24, 16, 38, 0.96) 100%);
+    border: 1.5px solid rgba(175, 108, 255, 0.58);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.agent-card-4 {
+    background: linear-gradient(180deg, rgba(84, 46, 14, 0.58) 0%, rgba(28, 20, 14, 0.96) 100%);
+    border: 1.5px solid rgba(255, 164, 56, 0.58);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.agent-card-5 {
+    background: linear-gradient(180deg, rgba(14, 62, 84, 0.58) 0%, rgba(12, 24, 38, 0.96) 100%);
+    border: 1.5px solid rgba(34, 211, 238, 0.62);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.agent-card-6 {
+    background: linear-gradient(180deg, rgba(84, 22, 68, 0.58) 0%, rgba(28, 14, 30, 0.96) 100%);
+    border: 1.5px solid rgba(236, 72, 153, 0.60);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.agent-num-badge {
+    border-radius: 999px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.badge-1 { background-color: #2f88ff; }
+.badge-2 { background-color: #24b47e; }
+.badge-3 { background-color: #9e5cf6; }
+.badge-4 { background-color: #e68a24; }
+.badge-5 { background-color: #06b6d4; }
+.badge-6 { background-color: #ec4899; }
+
+.neo-stat-tile {
+    background-color: rgba(20, 26, 40, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+.neo-stat-value {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.neo-stat-label {
+    font-size: 11px;
+    color: rgba(220, 230, 250, 0.65);
+}
+
+.neo-terminal {
+    background-color: #090c12;
+    color: #d6e2f5;
+    font-family: "JetBrains Mono", "Fira Code", "Source Code Pro", "SF Mono", "Menlo", "Cascadia Mono", "Consolas", monospace;
+    font-size: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 10px;
+}
+
+.neo-terminal text {
+    background-color: #090c12;
+    color: #d6e2f5;
+}
+
+.neo-code-editor {
+    background-color: #0f141e;
+    color: #e6eefc;
+    font-family: "JetBrains Mono", "Fira Code", "Source Code Pro", "SF Mono", "Menlo", "Cascadia Mono", "Consolas", monospace;
+    font-size: 12.5px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    padding: 8px;
+}
+
+.neo-code-editor text {
+    background-color: #0f141e;
+    color: #e6eefc;
+}
+
+.neo-pill {
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.pill-running {
+    background-color: rgba(48, 209, 88, 0.18);
+    color: #4ee378;
+    border: 1px solid rgba(48, 209, 88, 0.42);
+}
+
+.pill-idle {
+    background-color: rgba(47, 136, 255, 0.18);
+    color: #74b8ff;
+    border: 1px solid rgba(47, 136, 255, 0.40);
+}
+
+.pill-stopped {
+    background-color: rgba(142, 142, 147, 0.16);
+    color: #b4b7c0;
+    border: 1px solid rgba(142, 142, 147, 0.30);
+}
+
+.pill-paused {
+    background-color: rgba(255, 164, 56, 0.18);
+    color: #ffb85c;
+    border: 1px solid rgba(255, 164, 56, 0.42);
+}
+
+.pill-ratelimit {
+    background-color: rgba(255, 92, 82, 0.22);
+    color: #ff8078;
+    border: 1px solid rgba(255, 92, 82, 0.48);
+}
+
+.pill-error {
+    background-color: rgba(255, 69, 58, 0.22);
+    color: #ff6e66;
+    border: 1px solid rgba(255, 69, 58, 0.48);
+}
+
+.pill-verified {
+    background-color: rgba(48, 209, 88, 0.18);
+    color: #52e37a;
+    border: 1px solid rgba(48, 209, 88, 0.40);
+}
+
+.pill-shared {
+    background-color: rgba(114, 108, 255, 0.22);
+    color: #b5b2ff;
+    border: 1px solid rgba(114, 108, 255, 0.45);
+}
+
+.pill-unverified {
+    background-color: rgba(255, 214, 10, 0.14);
+    color: #ffd60a;
+    border: 1px solid rgba(255, 214, 10, 0.35);
+}
+
+.neo-banner-warn {
+    background-color: rgba(255, 159, 10, 0.14);
+    border: 1px solid rgba(255, 159, 10, 0.40);
+    border-radius: 11px;
+    padding: 10px 14px;
+}
+
+.neo-banner-error {
+    background-color: rgba(255, 69, 58, 0.16);
+    border: 1px solid rgba(255, 69, 58, 0.44);
+    border-radius: 11px;
+    padding: 10px 14px;
+}
+
+.neo-banner-info {
+    background-color: rgba(47, 136, 255, 0.14);
+    border: 1px solid rgba(47, 136, 255, 0.36);
+    border-radius: 11px;
+    padding: 10px 14px;
+}
+
+.neo-banner-success {
+    background-color: rgba(48, 209, 88, 0.14);
+    border: 1px solid rgba(48, 209, 88, 0.44);
+    border-radius: 11px;
+    padding: 10px 14px;
+}
+
+.stage-chip {
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgba(220, 230, 245, 0.60);
+}
+
+.stage-chip-active {
+    background-color: rgba(47, 136, 255, 0.28);
+    color: #82c4ff;
+    border: 1px solid rgba(47, 136, 255, 0.55);
+}
+
+.stage-chip-done {
+    background-color: rgba(48, 209, 88, 0.22);
+    color: #5ee380;
+}
+
+.neo-statusbar {
+    background-color: #0b0e17;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 14px;
+    font-size: 11.5px;
+}
+
+.neo-section-title {
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+.neo-page-header {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.neo-muted {
+    color: rgba(220, 230, 250, 0.65);
+    font-size: 12px;
+}
+
+.neo-cards-flow > flowboxchild {
+    padding: 0px;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.neo-btn-mini {
+    min-height: 24px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    border-radius: 7px;
+}
+
+.neo-mono {
+    font-family: "JetBrains Mono", "Fira Code", "Source Code Pro", "SF Mono", "Menlo", "Cascadia Mono", "Consolas", monospace;
+    font-size: 11.5px;
+}
+
+/* V2 Custom Pill Toggle Switch (zero GtkSwitch baseline warnings on GTK 4.24+) */
+button.neo-pill-switch {
+    min-height: 26px;
+    min-width: 60px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background-color: rgba(25, 34, 56, 0.92);
+    border: 1px solid rgba(120, 145, 200, 0.35);
+    color: rgba(215, 226, 248, 0.80);
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+button.neo-pill-switch:checked {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.36), rgba(34, 211, 238, 0.32));
+    border-color: rgba(52, 211, 153, 0.72);
+    color: #b7ffdf;
+}
+
+.neo-switch-knob {
+    border-radius: 999px;
+    background-color: #93a7cc;
+}
+
+button.neo-pill-switch:checked .neo-switch-knob {
+    background-color: #4ade80;
+}
+
+.neo-switch-label {
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* V2 Isometric Office Simulation Game HUD, Dock & Viewport Styling */
+.neo-game-hud {
+    background: linear-gradient(90deg, rgba(14, 28, 60, 0.98) 0%, rgba(22, 24, 58, 0.97) 52%, rgba(12, 24, 48, 0.98) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    border-radius: 14px;
+    padding: 5px 10px;
+}
+
+.neo-game-dock {
+    background: linear-gradient(90deg, rgba(12, 22, 48, 0.96) 0%, rgba(20, 20, 50, 0.96) 50%, rgba(12, 22, 48, 0.96) 100%);
+    border: 1px solid rgba(110, 130, 255, 0.32);
+    border-radius: 12px;
+    padding: 4px 8px;
+}
+
+.neo-hud-chip {
+    background-color: rgba(12, 22, 46, 0.90);
+    border: 1px solid rgba(72, 162, 255, 0.32);
+    border-radius: 10px;
+    padding: 4px 10px;
+    min-height: 26px;
+}
+
+.neo-hud-chip:hover {
+    background-color: rgba(34, 72, 136, 0.70);
+    border-color: rgba(56, 212, 255, 0.68);
+}
+
+.neo-xp-bar trough {
+    min-height: 8px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.11);
+}
+
+.neo-xp-bar progress {
+    min-height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #22d3ee, #3b82f6, #a855f7);
+}
+
+.neo-office-viewport {
+    background-color: #070b1a;
+    border: 1.5px solid rgba(56, 189, 248, 0.34);
+    border-radius: 16px;
+}
+
+.neo-canvas-hint {
+    background-color: rgba(8, 14, 30, 0.86);
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11.5px;
+    color: #d8ecff;
+}
+
+.neo-cam-bar {
+    background-color: rgba(8, 14, 30, 0.88);
+    border: 1px solid rgba(130, 110, 255, 0.38);
+    border-radius: 11px;
+    padding: 3px;
+}
+
+.neo-squad-strip {
+    background-color: rgba(10, 17, 36, 0.84);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 11px;
+    padding: 4px 8px;
+}
+
+.neo-squad-pill {
+    min-height: 24px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.neo-squad-pill-selected {
+    background-color: rgba(34, 211, 238, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.85);
+    color: #e0f7ff;
+}
+
+.neo-squad-pill-running {
+    border-color: rgba(48, 209, 88, 0.65);
+}
+
+.neo-zone-pill {
+    min-height: 22px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 7px;
+}
+
+/* ---- Unified dashboard: navigation, search, composer, prompts, shared data ---- */
+
+.neo-nav-section {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #64748b;
+}
+
+.neo-project-selector {
+    margin-right: 6px;
+}
+
+.neo-search {
+    min-width: 200px;
+    margin-right: 8px;
+}
+
+.neo-search-result {
+    padding: 6px 9px;
+    border-radius: 8px;
+}
+
+.neo-search-result:hover {
+    background-color: rgba(56, 152, 255, 0.14);
+}
+
+.neo-composer {
+    background: linear-gradient(135deg, rgba(17, 28, 48, 0.96), rgba(13, 19, 31, 0.98));
+    border: 1px solid rgba(72, 140, 255, 0.30);
+    border-radius: 12px;
+    padding: 6px 10px;
+}
+
+.neo-code-editor {
+    background-color: #0a0f18;
+    border: 1px solid rgba(120, 150, 200, 0.22);
+    border-radius: 10px;
+}
+
+.neo-code-editor text {
+    background-color: transparent;
+    color: #dfe9ff;
+}
+
+.neo-composer-placeholder {
+    color: #5f6f8c;
+    font-style: italic;
+}
+
+.neo-prompt-block {
+    background-color: rgba(10, 16, 27, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+.neo-prompt-summary {
+    color: #c7d4ea;
+    font-size: 12px;
+}
+
+.neo-agent-card {
+    background-color: rgba(18, 24, 38, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.neo-agent-card-selected {
+    border-color: rgba(56, 152, 255, 0.78);
+    background-color: rgba(22, 34, 58, 0.96);
+}
+
+.neo-agent-number {
+    color: #7aa2ff;
+    font-weight: 800;
+    font-size: 11px;
+}
+
+.neo-agent-name {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.neo-agent-role {
+    color: #8b9bb8;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.neo-agent-task {
+    color: #dbe6fa;
+    font-size: 12px;
+}
+
+.neo-agent-task-idle {
+    color: #64748b;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.neo-agent-add {
+    border: 1px dashed rgba(120, 150, 200, 0.45);
+    border-radius: 12px;
+    padding: 10px;
+    color: #9fb3d4;
+}
+
+.neo-shared-strip {
+    background-color: rgba(15, 23, 38, 0.92);
+    border: 1px solid rgba(56, 152, 255, 0.22);
+    border-radius: 10px;
+    padding: 4px 10px;
+}
+
+.neo-shared-links {
+    padding: 2px 0;
+}
+
+.neo-shared-file {
+    background-color: rgba(12, 18, 30, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+
+.pill-shared {
+    background-color: rgba(56, 152, 255, 0.16);
+    color: #8fc2ff;
+    border: 1px solid rgba(56, 152, 255, 0.42);
+}
+
+.neo-icon-btn image {
+    -gtk-icon-size: 15px;
+    color: #dbeafe;
+}
+
+.neo-nav-list row image {
+    -gtk-icon-size: 15px;
+    color: #93a7cc;
+}
+
+.neo-nav-list row:selected image {
+    color: #ffffff;
+}
+
+.neo-status-dot {
+    border-radius: 999px;
+}
+
+.dot-running { background-color: #34d399; }
+.dot-idle    { background-color: #60a5fa; }
+.dot-paused  { background-color: #fbbf24; }
+.dot-error   { background-color: #f87171; }
+.dot-stopped { background-color: #64748b; }
+
+.neo-kv-key {
+    color: rgba(180, 198, 232, 0.72);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.neo-kv-val {
+    color: #e6eefc;
+    font-size: 12px;
+}
